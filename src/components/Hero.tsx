@@ -168,58 +168,44 @@ export function Hero() {
 
   return (
     <section ref={ref} id="top" className="relative overflow-hidden pb-20 pt-32 sm:pt-40" data-story="Job">
-      {/* layer 1: atmosphere */}
-      <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[640px] overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#EDF2FF_0%,#F4F7FF_32%,#FCFDFF_62%,#FFFFFF_100%)]" />
-        <div className="absolute -left-[10%] bottom-[-16%] h-[420px] w-[480px] animate-[drift_22s_ease-in-out_infinite] rounded-full bg-[radial-gradient(closest-side,rgba(96,165,250,0.38),transparent)] blur-3xl" />
-        <div className="absolute -right-[8%] bottom-[-14%] h-[380px] w-[460px] animate-[drift_18s_ease-in-out_infinite_reverse] rounded-full bg-[radial-gradient(closest-side,rgba(139,116,249,0.32),transparent)] blur-3xl" />
-        <div className="absolute left-1/2 top-[-18%] h-[380px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(191,214,254,0.4),transparent)] blur-2xl" />
+      {/* layer 1: photo background */}
+      <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <img
+          src="https://res.cloudinary.com/ddr8ylakx/image/upload/v1791610596/PHOTO-2026-10-10-11-05-06_whoq6m.jpg"
+          alt=""
+          aria-hidden
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0.55)_30%,rgba(255,255,255,0.85)_55%,#FFFFFF_75%)]" />
       </motion.div>
       {/* layer 2: abstract shapes */}
-      <motion.div style={{ y: shapesY }} className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[640px] overflow-hidden">
-        <div className="bg-grid absolute inset-x-0 top-0 h-[560px] opacity-50 [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" />
-        <svg className="absolute inset-0 h-full w-full opacity-80" viewBox="0 0 1600 640" preserveAspectRatio="none" fill="none" aria-hidden>
+      <motion.div style={{ y: shapesY }} className="pointer-events-none absolute inset-0 z-0">
+        <svg className="absolute left-1/2 top-24 w-[1400px] -translate-x-1/2 opacity-60" viewBox="0 0 1400 500" fill="none" aria-hidden>
           <motion.path
-            d="M-60 160 C 260 60, 620 400, 940 360 S 1420 150, 1680 280"
+            d="M0 420 C 300 300, 520 120, 700 110 S 1100 300, 1400 420"
             stroke="url(#arc)"
             strokeWidth="1.2"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
             transition={{ duration: 2.4, ease, delay: 0.4 }}
           />
+          <motion.path
+            d="M0 470 C 320 380, 540 220, 700 210 S 1080 380, 1400 470"
+            stroke="url(#arc)"
+            strokeWidth="1"
+            strokeOpacity="0.6"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 2.6, ease, delay: 0.6 }}
+          />
           <defs>
             <linearGradient id="arc" x1="0" x2="1">
               <stop stopColor="#60A5FA" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#3B82F6" stopOpacity="0.5" />
+              <stop offset="0.5" stopColor="#3B82F6" />
               <stop offset="1" stopColor="#A78BFA" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
-        {/* floating spheres */}
-        <motion.div
-          className="absolute left-[7%] top-[24%] h-9 w-9 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,rgba(191,214,254,0.95)_45%,rgba(147,180,251,0.6)_100%)] shadow-[0_10px_24px_-6px_rgba(59,130,246,0.4)]"
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute right-[9%] top-[18%] h-7 w-7 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,rgba(221,214,254,0.95)_45%,rgba(167,139,250,0.6)_100%)] shadow-[0_10px_24px_-6px_rgba(139,92,246,0.4)]"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        />
-        {/* dot grid clusters */}
-        <div className="absolute left-[13%] top-[38%] grid grid-cols-3 gap-1.5">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <span key={i} className="h-1 w-1 rounded-full bg-brand/25" />
-          ))}
-        </div>
-        <div className="absolute right-[10%] top-[44%] grid grid-cols-3 gap-1.5">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <span key={i} className="h-1 w-1 rounded-full bg-violet/25" />
-          ))}
-        </div>
-        {/* scattered dots */}
-        <span className="absolute left-[25%] top-[62%] h-1 w-1 rounded-full bg-brand/40" />
-        <span className="absolute right-[30%] top-[29%] h-1 w-1 rounded-full bg-violet/40" />
       </motion.div>
 
       {/* layer 5: text (almost static) */}
