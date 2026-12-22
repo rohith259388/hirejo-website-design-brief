@@ -257,7 +257,7 @@ export function Eyebrow({ children, className, dark }: { children: ReactNode; cl
   );
 }
 
-/* ---------- Section header ---------- */
+/* ---------- Section header (centered, two-tone) ---------- */
 export function SectionHeader({
   title,
   accent,
@@ -274,36 +274,20 @@ export function SectionHeader({
   dark?: boolean;
 }) {
   return (
-    <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
-      <h2
-        className={cn(
-          "text-[32px] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[40px] lg:text-[46px]",
-          dark ? "text-white" : "text-ink"
-        )}
-      >
+    <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl", className)}>
+      <h2 className={cn("text-[32px] font-medium leading-[1.1] tracking-[-0.04em] sm:text-[40px] lg:text-[46px]", dark ? "text-white" : "text-[#111827]")}>
         <SplitText text={title} />
         {accent && (
           <>
             {" "}
-            <motion.span
-              initial={{ opacity: 0, y: 14, filter: "blur(10px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 1, ease, delay: 0.25 }}
-              className={cn(
-                "inline-block pb-[0.06em] font-extrabold tracking-[-0.035em] sm:block sm:w-fit",
-                align === "center" && "sm:mx-auto",
-                dark ? "text-gradient-light" : "text-gradient"
-              )}
-            >
-              {accent}
-            </motion.span>
+            {align === "left" && <br className="hidden sm:block" />}
+            <SplitText text={accent} delay={0.12} className={dark ? "text-slate-500" : "text-slate-400"} />
           </>
         )}
       </h2>
       {sub && (
-        <Reveal delay={0.2} y={14} blur={false}>
-          <p className={cn("mt-4 max-w-xl text-[16.5px] leading-relaxed", dark ? "text-slate-400" : "text-slate-500", align === "center" && "mx-auto")}>{sub}</p>
+        <Reveal delay={0.2} y={12} blur={false}>
+          <p className={cn("mt-4 max-w-lg text-[16px] leading-relaxed", dark ? "text-slate-400" : "text-slate-500", align === "center" && "mx-auto")}>{sub}</p>
         </Reveal>
       )}
     </div>
@@ -347,11 +331,11 @@ export function MagneticButton({
         variant === "primary"
           ? "bg-gradient-to-b from-brand-2 to-brand text-white shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_30px_-10px_rgba(37,99,235,0.8)] hover:shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_16px_40px_-10px_rgba(37,99,235,0.9)]"
           : variant === "gold"
-            ? "bg-[linear-gradient(180deg,#60a5fa_0%,#2563eb_100%)] text-[#ffffff] shadow-[0_1px_0_rgba(255,255,255,0.55)_inset,0_14px_34px_-14px_rgba(37, 99, 235,0.65)] hover:shadow-[0_1px_0_rgba(255,255,255,0.55)_inset,0_18px_44px_-14px_rgba(37, 99, 235,0.8)]"
+            ? "rounded-xl bg-[linear-gradient(180deg,#4f8bff_0%,#2563eb_100%)] text-white shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_28px_-8px_rgba(37,99,235,0.65)] hover:shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_14px_36px_-8px_rgba(37,99,235,0.8)]"
             : variant === "ink"
-              ? "bg-[linear-gradient(180deg,#1c2436_0%,#0b1020_100%)] text-white shadow-[0_1px_0_rgba(255,255,255,0.14)_inset,0_14px_34px_-14px_rgba(11,16,32,0.7)] hover:shadow-[0_1px_0_rgba(255,255,255,0.14)_inset,0_18px_44px_-14px_rgba(11,16,32,0.8)]"
+              ? "rounded-xl bg-[linear-gradient(180deg,#4f8bff_0%,#2563eb_100%)] text-white shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_28px_-8px_rgba(37,99,235,0.65)] hover:shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_14px_36px_-8px_rgba(37,99,235,0.8)]"
               : variant === "ghost-dark"
-                ? "border border-white/15 bg-white/[0.04] text-white backdrop-blur hover:border-champagne/50 hover:bg-white/[0.07]"
+                ? "rounded-xl bg-white text-ink shadow-[0_0_0_1px_rgba(15,23,42,0.08),0_6px_16px_-10px_rgba(15,23,42,0.3)] hover:bg-slate-50"
               : "border border-line bg-white/80 text-ink shadow-sm backdrop-blur hover:border-blue-200 hover:bg-white",
         className
       )}

@@ -158,7 +158,7 @@ export function Pricing() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader align="left" title="Pay only for" accent="what you came for." sub="Pick your goal. Buy only that." />
           <div className="shrink-0 space-y-3 lg:w-[400px]">
-            <div className="flex rounded-full bg-pearl p-1 ring-1 ring-slate-900/[0.06]" role="group" aria-label="Billing period">
+            <div className="flex rounded-xl bg-[#f4f6f9] p-1" role="group" aria-label="Billing period">
               {[
                 [false, "Monthly"],
                 [true, "Annual · save 33%"],
@@ -166,19 +166,19 @@ export function Pricing() {
                 <button
                   key={String(v)}
                   onClick={() => setAnnual(v as boolean)}
-                  className={cn("relative flex-1 rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors", annual === v ? "text-white" : "text-slate-500")}
+                  className={cn("relative flex-1 rounded-lg px-4 py-1.5 text-[13px] font-medium transition-colors", annual === v ? "text-ink" : "text-slate-500")}
                 >
-                  {annual === v && <motion.span layoutId="bill" className="absolute inset-0 rounded-full bg-ink" transition={{ duration: 0.3, ease }} />}
+                  {annual === v && <motion.span layoutId="bill" className="absolute inset-0 rounded-lg bg-white shadow-[0_0_0_1px_rgba(15,23,42,0.05),0_4px_12px_-6px_rgba(15,23,42,0.3)]" transition={{ duration: 0.3, ease }} />}
                   <span className="relative">{l as string}</span>
                 </button>
               ))}
             </div>
-            <a href="#plan" className="grain group relative flex items-center gap-3 overflow-hidden rounded-2xl bg-midnight px-5 py-3.5 text-white">
+            <a href="#plan" className="lux-card group relative flex items-center gap-3 overflow-hidden !rounded-2xl px-5 py-3.5 text-ink">
               <div className="relative flex-1">
-                <p className="text-[14px] font-medium">All-Access · <span className="lux-num text-[15px] text-champagne">${annual ? 18 : 27}</span>/mo</p>
-                <p className="text-[11.5px] text-slate-400">Profile + Prep + Apply, 10% off mentors</p>
+                <p className="text-[14px] font-medium">All-Access · <span className="lux-num text-[15px] text-brand">${annual ? 18 : 27}</span>/mo</p>
+                <p className="text-[11.5px] text-slate-500">Profile + Prep + Apply, 10% off mentors</p>
               </div>
-              <span className="relative rounded-full bg-[linear-gradient(180deg,#60a5fa,#2563eb)] px-3.5 py-1.5 text-[12px] font-semibold text-[#ffffff]">Try 14 days free</span>
+              <span className="btn-gloss relative !rounded-lg !px-3.5 !py-1.5 !text-[12px]">Try 14 days free</span>
             </a>
           </div>
         </div>
@@ -214,30 +214,30 @@ export function Pricing() {
             {goal.plans.map((p) => (
               <div
                 key={p.name}
-                className={cn("relative flex flex-col overflow-hidden p-6", p.featured ? "grain rounded-[24px] bg-midnight text-white ring-1 ring-champagne/30 shadow-[0_40px_80px_-40px_rgba(6,9,18,0.7)]" : "lux-card text-ink")}
+                className={cn("relative flex flex-col overflow-hidden p-6", p.featured ? "bento-blue" : "lux-card text-ink")}
               >
                 <div className="flex items-center justify-between">
                   <p className="relative text-[15px] font-medium tracking-[-0.01em]">{p.name}</p>
-                  {p.featured && <span className="relative rounded-full px-2.5 py-0.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-champagne ring-1 ring-champagne/40">Most picked</span>}
+                  {p.featured && <span className="relative rounded-full px-2.5 py-0.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white ring-1 ring-white/40">Most picked</span>}
                 </div>
                 <div className="relative mt-4">
                   <Price p={p} annual={annual} />
                 </div>
-                <ul className={cn("relative mt-5 flex-1 space-y-2.5 border-t pt-5", p.featured ? "border-white/10" : "border-slate-900/[0.06]")}>
+                <ul className={cn("relative mt-5 flex-1 space-y-2.5 border-t pt-5", p.featured ? "border-white/20" : "border-slate-900/[0.06]")}>
                   {p.features.map((f) => (
                     <li key={f} className="flex gap-2 text-[13px] leading-snug">
-                      <Check className={cn("mt-0.5 h-3.5 w-3.5 shrink-0", p.featured ? "text-champagne" : "text-champagne-deep")} strokeWidth={2.2} />
-                      <span className={p.featured ? "text-slate-300" : "text-slate-600"}>{f}</span>
+                      <Check className={cn("mt-0.5 h-3.5 w-3.5 shrink-0", p.featured ? "text-white" : "text-brand")} strokeWidth={2.2} />
+                      <span className={p.featured ? "text-blue-50" : "text-slate-600"}>{f}</span>
                     </li>
                   ))}
                 </ul>
                 <a
                   href="#plan"
                   className={cn(
-                    "relative mt-6 rounded-full py-3 text-center text-[13.5px] font-semibold transition-all",
+                    "relative mt-6 rounded-xl py-3 text-center text-[13.5px] font-semibold transition-all",
                     p.featured
-                      ? "bg-[linear-gradient(180deg,#60a5fa,#2563eb)] text-[#ffffff] shadow-[0_1px_0_rgba(255,255,255,0.5)_inset] hover:brightness-105"
-                      : "border border-slate-900/15 bg-white text-ink hover:border-ink"
+                      ? "bg-white text-brand shadow-[0_10px_24px_-12px_rgba(15,23,42,0.5)] hover:bg-blue-50"
+                      : "btn-gloss"
                   )}
                 >
                   {p.cta}

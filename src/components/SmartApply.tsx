@@ -46,32 +46,31 @@ export function SmartApply() {
   const { ref, st, intro } = useQueue();
   const scanned = st.filter((v) => v > 0).length;
   return (
-    <section id="apply" className="grain relative overflow-hidden bg-midnight section-y">
+    <section id="apply" className="relative bg-white section-y">
       <div className="container-x relative grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center">
         <div>
           <SectionHeader
-            dark
             align="left"
             title="We fill the applications."
             accent="You approve each one."
             sub={
               <>
-                Only 85%+ matches. You review and click <span className="font-medium text-champagne">Approve</span>.
+                Only 85%+ matches. You review and click <span className="font-medium text-brand">Approve</span>.
               </>
             }
           />
-          <Reveal y={14} blur={false} className="mt-9 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/[0.07] sm:grid-cols-4">
+          <Reveal y={14} blur={false} className="mt-9 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {flow.map((f, i) => (
-              <span key={f} className="bg-[#080c17] px-4 py-3.5">
-                <span className="lux-num block text-[13px] text-champagne">{String(i + 1).padStart(2, "0")}</span>
-                <span className={cn("mt-1 block text-[12.5px]", i === 3 ? "font-medium text-white" : "text-slate-400")}>{f}</span>
+              <span key={f} className={cn("rounded-2xl px-4 py-3.5", i === 3 ? "bg-[linear-gradient(180deg,#5d93f7,#3a74ee)]" : "bg-[#f4f6f9]")}>
+                <span className={cn("lux-num block text-[13px]", i === 3 ? "text-blue-100" : "text-brand")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={cn("mt-1 block text-[12.5px]", i === 3 ? "font-medium text-white" : "text-slate-600")}>{f}</span>
               </span>
             ))}
           </Reveal>
-          <Reveal y={14} blur={false} className="mt-6 flex gap-3 border-l-[1.5px] border-champagne/70 py-1 pl-4">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-champagne" strokeWidth={1.6} />
-            <p className="text-[13px] leading-relaxed text-slate-300">
-              <span className="font-semibold text-white">Never auto-applied.</span> Spray-and-pray bots get candidates flagged as spam. You approve every one.
+          <Reveal y={14} blur={false} className="mt-6 flex gap-3 py-1">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.6} />
+            <p className="text-[13px] leading-relaxed text-slate-500">
+              <span className="font-semibold text-ink">Never auto-applied.</span> Spray-and-pray bots get candidates flagged as spam. You approve every one.
             </p>
           </Reveal>
           <div className="mt-8">
@@ -81,8 +80,8 @@ export function SmartApply() {
           </div>
         </div>
 
-        <Reveal y={40}>
-          <div ref={ref} className="lux-card-dark p-6">
+        <Reveal y={40} className="lux-card p-3 sm:p-5">
+          <div ref={ref} className="mock-dark p-6">
             <div className="flex items-center justify-between text-[11.5px] tracking-[0.02em]">
               <span className="text-slate-400">Scanning US tech jobs…</span>
               <span className="text-champagne">85%+ match only</span>

@@ -42,7 +42,7 @@ const lines = [
 export function StartingLines() {
   const [i, setI] = useState(0);
   return (
-    <section className="relative bg-pearl section-y">
+    <section className="relative bg-white section-y">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <SectionHeader align="left" title="One platform," accent="four starting lines." />
@@ -63,12 +63,12 @@ export function StartingLines() {
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setI(j)}
                 className={cn(
                   "group relative cursor-pointer overflow-hidden rounded-[26px] outline-none transition-[flex-grow,background-color,box-shadow] duration-700 ease-[cubic-bezier(.22,1,.36,1)] focus-visible:ring-2 focus-visible:ring-brand",
-                  on ? "grain bg-midnight text-white lg:flex-[2.8]" : "bg-white text-ink ring-1 ring-slate-900/[0.07] hover:ring-slate-900/20 lg:flex-1"
+                  on ? "bento-blue text-white lg:flex-[2.8]" : "bg-[#f4f6f9] text-ink hover:bg-[#eef1f6] lg:flex-1"
                 )}
               >
                 <div className="relative flex h-full flex-col p-6 sm:p-7">
                   <div className="flex items-center justify-between">
-                    <span className={cn("text-[13px] font-semibold tabular-nums", on ? "text-brand-3" : "text-slate-400")}>{String(j + 1).padStart(2, "0")}</span>
+                    <span className={cn("text-[13px] font-semibold tabular-nums", on ? "text-blue-100" : "text-slate-400")}>{String(j + 1).padStart(2, "0")}</span>
                     <span className={cn("grid h-8 w-8 place-items-center rounded-full transition-all duration-500", on ? "rotate-45 bg-white/10 text-white" : "text-slate-400 ring-1 ring-slate-900/10")}>
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
@@ -84,21 +84,21 @@ export function StartingLines() {
                         exit={{ opacity: 0, transition: { duration: 0.1 } }}
                         className="mt-5 flex flex-1 flex-col lg:mt-auto lg:w-[min(560px,100%)]"
                       >
-                        <p className="text-[13px] font-medium text-brand-3">{l.tab}</p>
-                        <h3 className="mt-2 text-[24px] font-bold leading-[1.12] tracking-[-0.035em] sm:text-[28px]">{l.title}</h3>
-                        <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-slate-400">{l.body}</p>
+                        <p className="text-[13px] font-medium text-blue-100">{l.tab}</p>
+                        <h3 className="mt-2 text-[24px] font-medium leading-[1.12] tracking-[-0.04em] sm:text-[28px]">{l.title}</h3>
+                        <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-blue-50/90">{l.body}</p>
                         <ul className="mt-4 space-y-1.5">
                           {l.points.map((p) => (
-                            <li key={p} className="flex items-center gap-2 text-[13.5px] text-slate-200">
-                              <Check className="h-3.5 w-3.5 shrink-0 text-brand-3" strokeWidth={2.4} /> {p}
+                            <li key={p} className="flex items-center gap-2 text-[13.5px] text-white">
+                              <Check className="h-3.5 w-3.5 shrink-0 text-blue-100" strokeWidth={2.4} /> {p}
                             </li>
                           ))}
                         </ul>
-                        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-white/10 pt-5">
-                          <span className="flex items-center gap-2 text-[12.5px] text-slate-300">
-                            <BadgePercent className="h-4 w-4 text-brand-3" strokeWidth={1.8} /> {l.perk}
+                        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-white/20 pt-5">
+                          <span className="flex items-center gap-2 text-[12.5px] text-blue-50">
+                            <BadgePercent className="h-4 w-4 text-white" strokeWidth={1.8} /> {l.perk}
                           </span>
-                          <a href="#plan" onClick={(e) => e.stopPropagation()} className="group/cta inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13.5px] font-semibold text-ink transition-colors hover:bg-blue-50">
+                          <a href="#plan" onClick={(e) => e.stopPropagation()} className="group/cta inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-5 py-2.5 text-[13.5px] font-semibold text-brand transition-colors hover:bg-blue-50">
                             {l.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-0.5" />
                           </a>
                         </div>

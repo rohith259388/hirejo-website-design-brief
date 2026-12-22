@@ -35,7 +35,7 @@ export function GapRoadmap() {
         </div>
 
         <Reveal y={30} className="mt-10">
-        <div ref={ref} className="lux-card grid overflow-hidden lg:grid-cols-[1.15fr_1fr]">
+        <div ref={ref} className="lux-card grid gap-3 overflow-hidden p-3 lg:grid-cols-[1.15fr_1fr]">
             <div className="h-full p-7 sm:p-9">
               <div className="flex items-center justify-between">
                 <p className="text-[17px] font-semibold tracking-[-0.025em] text-ink">Your skill gap</p>
@@ -86,7 +86,7 @@ export function GapRoadmap() {
                     transition={{ duration: 1.4, ease, delay: 1 }}
                   />
                   <motion.div
-                    className="absolute inset-y-0 left-0 rounded-full bg-ink"
+                    className="absolute inset-y-0 left-0 rounded-full bg-brand"
                     initial={{ width: 0 }}
                     animate={{ width: go ? "58%" : 0 }}
                     transition={{ duration: 1.1, ease, delay: 0.6 }}
@@ -95,7 +95,7 @@ export function GapRoadmap() {
               </div>
             </div>
 
-            <div className="relative h-full bg-pearl p-7 sm:p-9 lg:border-l lg:border-slate-900/[0.06]">
+            <div className="bento-white relative h-full p-7 sm:p-8">
               <div className="relative flex items-center justify-between">
                 <p className="text-[17px] font-semibold tracking-[-0.025em] text-ink">Your 6-week roadmap</p>
                 <p className="text-[12px] text-slate-500">6–8 hrs / week</p>

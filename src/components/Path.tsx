@@ -233,26 +233,16 @@ export function Path() {
   }, [active, running]);
 
   return (
-    <section id="how" className="grain relative overflow-hidden bg-midnight section-y">
+    <section id="how" className="relative bg-white section-y">
       <div className="container-x relative">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeader
-            dark
-            align="left"
-            title="Everything between your last job"
-            accent="and your next one."
-            sub="Use the whole path, or only the step you need."
-          />
-          <div className="shrink-0 lg:text-right">
-            <MagneticButton href="#plan" variant="gold">
-              Start my path free <ArrowRight className="h-4 w-4" />
-            </MagneticButton>
-            <p className="mt-2 text-[11.5px] text-slate-500">Example: IT Help Desk → Cloud Support. Results vary.</p>
-          </div>
-        </div>
+        <SectionHeader
+          title="Everything between your last job"
+          accent="and your next one."
+          sub="Use the whole path, or only the step you need."
+        />
 
-        <div ref={ref} className="mt-10 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <ol className="divide-y divide-white/[0.07] border-y border-white/[0.07]" role="tablist" aria-label="Career path steps">
+        <div ref={ref} className="mt-14 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <div><ol className="space-y-1" role="tablist" aria-label="Career path steps">
             {steps.map((s, i) => {
               const on = i === active;
               return (
@@ -262,24 +252,24 @@ export function Path() {
                     aria-selected={on}
                     onClick={() => setActive(i)}
                     className={cn(
-                      "group relative w-full overflow-hidden px-1 py-3.5 text-left transition-colors duration-300"
+                      "group relative w-full overflow-hidden rounded-2xl px-4 py-3 text-left transition-colors duration-300", on ? "bg-[#f4f6f9]" : "hover:bg-[#f8f9fb]"
                     )}
                   >
                     <div className="flex items-center gap-3">
-                      <span className={cn("lux-num w-7 shrink-0 text-[13px] leading-none transition-colors", on ? "text-champagne" : "text-slate-600 group-hover:text-slate-400")}>
+                      <span className={cn("lux-num w-7 shrink-0 text-[13px] leading-none transition-colors", on ? "text-brand" : "text-slate-300 group-hover:text-slate-400")}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className={cn("flex-1 text-[15.5px] font-medium tracking-[-0.01em] transition-colors", on ? "text-white" : "text-slate-400 group-hover:text-slate-200")}>{s.title}</span>
-                      <span className={cn("text-[12px]", s.price === "Free" ? "text-blue-300/90" : "text-slate-500")}>{s.price}</span>
+                      <span className={cn("flex-1 text-[15.5px] font-medium tracking-[-0.01em] transition-colors", on ? "text-ink" : "text-slate-500 group-hover:text-ink")}>{s.title}</span>
+                      <span className={cn("text-[12px]", s.price === "Free" ? "font-medium text-brand" : "text-slate-400")}>{s.price}</span>
                     </div>
                     <AnimatePresence initial={false}>
                       {on && (
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease }}>
-                          <p className="pl-10 pt-1.5 text-[13.5px] leading-relaxed text-slate-400">{s.desc}</p>
-                          <div className="ml-10 mt-3 h-px overflow-hidden bg-white/10">
+                          <p className="pl-10 pt-1.5 text-[13.5px] leading-relaxed text-slate-500">{s.desc}</p>
+                          <div className="ml-10 mt-3 h-[2px] overflow-hidden rounded-full bg-slate-900/[0.06]">
                             <motion.div
                               key={`${active}-${running}`}
-                              className="h-full origin-left bg-champagne"
+                              className="h-full origin-left bg-brand"
                               initial={{ scaleX: 0 }}
                               animate={{ scaleX: running ? 1 : 0 }}
                               transition={{ duration: running ? DURATION / 1000 : 0, ease: "linear" }}
@@ -293,8 +283,16 @@ export function Path() {
               );
             })}
           </ol>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 px-4">
+            <MagneticButton href="#plan" variant="gold">
+              Start my path free <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+            <p className="text-[11.5px] text-slate-400">Example path. Results vary.</p>
+          </div>
+          </div>
 
-          <div className="lux-card-dark relative min-h-[380px] overflow-hidden">
+          <div className="bento-blue p-3 sm:p-4">
+          <div className="mock-dark relative min-h-[380px] overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
@@ -308,9 +306,9 @@ export function Path() {
               </motion.div>
             </AnimatePresence>
           </div>
+          </div>
         </div>
-
-              </div>
+      </div>
     </section>
   );
 }

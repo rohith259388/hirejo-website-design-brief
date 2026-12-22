@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Gauge, Plus, Target } from "lucide-react";
+import { ArrowRight, ChevronDown, Gauge, Target } from "lucide-react";
 import { useState } from "react";
 import { cn } from "../utils/cn";
 import { ease, LinkedinIcon, Logo, MagneticButton, Reveal, SectionHeader, SplitText } from "./ui";
@@ -22,35 +22,19 @@ const faqs = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="relative bg-pearl section-y">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
-        <div>
-          <SectionHeader align="left" title="Questions," accent="answered." />
-          <Reveal delay={0.2} blur={false}>
-            <p className="mt-5 max-w-xs text-[15px] text-slate-500">
-              Can't find what you need?{" "}
-              <a href="#" className="font-medium text-ink underline decoration-champagne decoration-2 underline-offset-4">
-                Talk to us
-              </a>
-              .
-            </p>
-          </Reveal>
-        </div>
-        <Reveal blur={false}>
-          <ul className="divide-y divide-slate-900/[0.08] border-y border-slate-900/[0.08]">
+    <section id="faq" className="relative bg-white section-y">
+      <div className="container-x">
+        <SectionHeader title="Frequently asked" accent="questions." />
+        <Reveal blur={false} className="mx-auto mt-12 max-w-2xl">
+          <ul className="divide-y divide-slate-900/[0.07]">
             {faqs.map(([q, a], i) => {
               const isOpen = open === i;
               return (
                 <li key={q}>
                   <button onClick={() => setOpen(isOpen ? null : i)} className="group flex w-full items-center gap-5 py-5 text-left" aria-expanded={isOpen}>
-                    <span className="lux-num w-6 shrink-0 text-[13px] text-champagne-deep">{String(i + 1).padStart(2, "0")}</span>
-                    <span className={cn("flex-1 text-[16.5px] tracking-[-0.015em] transition-colors duration-200", isOpen ? "font-medium text-ink" : "text-slate-700 group-hover:text-ink")}>{q}</span>
-                    <motion.span
-                      animate={{ rotate: isOpen ? 45 : 0 }}
-                      transition={{ duration: 0.35, ease }}
-                      className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full ring-1 transition-colors", isOpen ? "bg-ink text-white ring-ink" : "text-slate-500 ring-slate-900/15 group-hover:ring-slate-900/30")}
-                    >
-                      <Plus className="h-3.5 w-3.5" strokeWidth={1.8} />
+                    <span className="flex-1 text-[15.5px] font-medium tracking-[-0.015em] text-ink">{q}</span>
+                    <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.35, ease }} className="text-slate-400 group-hover:text-ink">
+                      <ChevronDown className="h-4 w-4" strokeWidth={1.8} />
                     </motion.span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -62,7 +46,7 @@ export function FAQ() {
                         transition={{ duration: 0.45, ease }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-2xl pb-6 pl-11 pr-12 text-[14.5px] leading-relaxed text-slate-500">{a}</p>
+                        <p className="pb-6 pr-10 text-[14.5px] leading-relaxed text-slate-500">{a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -70,82 +54,77 @@ export function FAQ() {
               );
             })}
           </ul>
+          <p className="mt-8 text-center text-[14px] text-slate-500">
+            Still curious?{" "}
+            <a href="#" className="font-medium text-brand hover:underline">
+              Talk to us
+            </a>
+          </p>
         </Reveal>
       </div>
     </section>
   );
 }
 
+/* Glossy 3D key tile (Cluely-style) */
+function KeyTile({ icon: Icon, className, glow }: { icon: typeof Target; className: string; glow?: boolean }) {
+  return (
+    <div
+      className={cn(
+        "absolute grid h-[108px] w-[108px] place-items-center rounded-[26px] bg-[linear-gradient(145deg,#ffffff_0%,#e7ecf5_100%)] shadow-[inset_0_2px_0_#fff,inset_0_-6px_14px_rgba(148,163,184,0.25),0_30px_50px_-20px_rgba(30,58,138,0.35)]",
+        glow && "shadow-[inset_0_2px_0_#fff,inset_0_-6px_14px_rgba(148,163,184,0.25),0_0_60px_-6px_rgba(59,130,246,0.55),0_30px_50px_-20px_rgba(30,58,138,0.35)]",
+        className
+      )}
+    >
+      <Icon className={cn("h-10 w-10", glow ? "text-brand-2" : "text-slate-400")} strokeWidth={1.4} />
+    </div>
+  );
+}
+
 export function FinalCTA() {
   const [email, setEmail] = useState("");
   return (
-    <section id="start" className="relative overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,#FFFFFF_0%,#EEF4FF_38%,#E6ECFE_72%,#eff6ff_100%)]" />
-      <div className="absolute left-1/2 top-1/2 h-[560px] w-[900px] -translate-x-1/2 -translate-y-1/2 animate-[drift_22s_ease-in-out_infinite] rounded-full bg-[radial-gradient(closest-side,rgba(147,180,255,0.45),transparent)] blur-2xl" />
-      <svg className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto w-[1300px] max-w-none -translate-y-1/2 opacity-50" viewBox="0 0 1300 400" fill="none" aria-hidden>
-        <path d="M0 330 C 320 120, 980 120, 1300 330" stroke="url(#cta-arc)" strokeWidth="1" />
-        <path d="M80 360 C 380 170, 920 170, 1220 360" stroke="url(#cta-arc)" strokeWidth="1" strokeOpacity="0.6" />
-        <defs>
-          <linearGradient id="cta-arc" x1="0" x2="1">
-            <stop stopColor="#3b82f6" stopOpacity="0" />
-            <stop offset="0.5" stopColor="#3b82f6" />
-            <stop offset="1" stopColor="#3b82f6" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
-        <div className="absolute left-[8%] top-[26%] animate-[float_9s_ease-in-out_infinite] rounded-2xl border border-white bg-white/75 px-4 py-3 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.35)] backdrop-blur">
-          <p className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-slate-400">
-            <Gauge className="h-3 w-3" /> Readiness
-          </p>
-          <p className="lux-num mt-1 text-[28px] leading-none text-brand">84</p>
-        </div>
-        <div className="absolute right-[8%] top-[22%] animate-[float_10s_ease-in-out_infinite] rounded-2xl border border-white bg-white/75 px-4 py-3 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.35)] backdrop-blur" style={{ animationDelay: "2s" }}>
-          <p className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-champagne-deep">
-            <Target className="h-3 w-3" /> Best-fit role
-          </p>
-          <p className="mt-1 max-w-[180px] text-[12.5px] text-slate-600">Cloud Support Associate · 86% match</p>
-        </div>
-      </div>
-
-      <div className="container-x relative py-24 text-center lg:py-28">
-        <h2 className="mx-auto max-w-3xl text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-ink sm:text-[50px] lg:text-[56px]">
-          <SplitText text="Know where you fit," />{" "}
-          <SplitText text="in five minutes." delay={0.15} className="font-extrabold tracking-[-0.035em] text-gradient" />
-        </h2>
-        <Reveal delay={0.3} blur={false}>
-          <p className="mx-auto mt-5 max-w-md text-[17px] text-slate-500">Best-fit roles, skill gaps and your fastest path to 80+.</p>
-        </Reveal>
-        <Reveal delay={0.4} blur={false}>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              window.location.hash = "plan";
-            }}
-            className="mx-auto mt-10 flex max-w-md flex-col gap-2 rounded-[22px] bg-white/85 p-2 shadow-[0_1px_0_rgba(255,255,255,0.9)_inset,0_30px_60px_-30px_rgba(15,23,42,0.35)] ring-1 ring-slate-900/[0.06] backdrop-blur sm:flex-row sm:rounded-full"
-          >
-            <label htmlFor="cta-email" className="sr-only">
-              Work or personal email
-            </label>
-            <input
-              id="cta-email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="flex-1 rounded-full bg-transparent px-5 py-3 text-[14.5px] outline-none placeholder:text-slate-400"
-            />
-            <button
-              type="submit"
-              className="rounded-full bg-[linear-gradient(180deg,#1c2436_0%,#0b1020_100%)] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.14)_inset,0_14px_34px_-14px_rgba(11,16,32,0.7)] transition-opacity hover:opacity-90"
+    <section id="start" className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#e9edf5_30%,#dfe5f1_100%)]">
+      <div className="container-x relative grid items-center gap-12 py-24 lg:grid-cols-[1.1fr_0.9fr] lg:py-32">
+        <div>
+          <h2 className="max-w-xl text-[34px] font-medium leading-[1.08] tracking-[-0.04em] text-ink sm:text-[44px]">
+            <SplitText text="Know where you fit," /> <br className="hidden sm:block" /><SplitText text="in five minutes." delay={0.15} className="text-slate-400" />
+          </h2>
+          <Reveal delay={0.3} blur={false}>
+            <p className="mt-4 max-w-md text-[16px] text-slate-500">Best-fit roles, skill gaps and your fastest path to 80+.</p>
+          </Reveal>
+          <Reveal delay={0.4} blur={false}>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                window.location.hash = "plan";
+              }}
+              className="mt-8 flex max-w-md flex-col gap-2 rounded-2xl bg-white p-1.5 shadow-[0_0_0_1px_rgba(15,23,42,0.06),0_20px_40px_-24px_rgba(15,23,42,0.35)] sm:flex-row"
             >
-              Get my free Pivot Plan
-            </button>
-          </form>
-          <p className="mt-4 text-[12.5px] text-slate-500">Free forever plan · No card required · US only</p>
-        </Reveal>
+              <label htmlFor="cta-email" className="sr-only">
+                Work or personal email
+              </label>
+              <input
+                id="cta-email"
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="flex-1 rounded-xl bg-transparent px-4 py-3 text-[14.5px] outline-none placeholder:text-slate-400"
+              />
+              <button type="submit" className="btn-gloss">
+                Get my free Pivot Plan
+              </button>
+            </form>
+            <p className="mt-4 text-[12.5px] text-slate-500">Free forever plan · No card required · US only</p>
+          </Reveal>
+        </div>
+        <div className="relative hidden h-[300px] lg:block" aria-hidden>
+          <KeyTile icon={Target} className="right-[14%] top-[4%] rotate-[10deg] animate-[float_9s_ease-in-out_infinite]" />
+          <KeyTile icon={Gauge} glow className="left-[16%] top-[42%] -rotate-[8deg] animate-[float_11s_ease-in-out_infinite]" />
+          <KeyTile icon={ArrowRight} className="bottom-[2%] right-[6%] h-[84px] w-[84px] rotate-[6deg] animate-[float_10s_ease-in-out_infinite]" />
+        </div>
       </div>
     </section>
   );
@@ -153,28 +132,28 @@ export function FinalCTA() {
 
 export function Employers() {
   return (
-    <section className="grain relative overflow-hidden bg-midnight">
-      <div className="container-x relative grid gap-10 py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-        <div>
-          <h2 className="max-w-2xl text-[30px] font-extrabold leading-[1.08] tracking-[-0.035em] text-white sm:text-[38px]">
-            Give your people a bridge,{" "}
-            <span className="text-gradient-light">not just a severance letter.</span>
-          </h2>
-          <p className="mt-4 text-[15px] text-slate-400">Outplacement, reskilling and career-center seats, with outcome reporting.</p>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
-          <MagneticButton href="#" variant="gold" className="w-full lg:w-[260px]">
-            Talk to our team <ArrowRight className="h-4 w-4" />
-          </MagneticButton>
-          <MagneticButton href="#" variant="ghost-dark" className="w-full lg:w-[260px]">
-            Hire Bridge graduates
-          </MagneticButton>
+    <section className="relative bg-white pb-6">
+      <div className="container-x">
+        <div className="lux-card grid gap-8 px-7 py-10 sm:px-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <h2 className="max-w-2xl text-[28px] font-medium leading-[1.1] tracking-[-0.04em] text-ink sm:text-[34px]">
+              Give your people a bridge, <span className="text-slate-400">not just a severance letter.</span>
+            </h2>
+            <p className="mt-3 text-[15px] text-slate-500">Outplacement, reskilling and career-center seats, with outcome reporting.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-end">
+            <MagneticButton href="#" variant="gold" className="w-full lg:w-[240px]">
+              Talk to our team <ArrowRight className="h-4 w-4" />
+            </MagneticButton>
+            <MagneticButton href="#" variant="ghost-dark" className="w-full lg:w-[240px]">
+              Hire Bridge graduates
+            </MagneticButton>
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
 const cols = [
   { h: "Programs", l: [["Bridge Programs", "#programs"], ["Free micro-paths", "#pricing"], ["Certification guide", "#programs"]] },
   { h: "Platform", l: [["Resume & LinkedIn Score", "#scores"], ["Interview Prep", "#interview"], ["Smart Apply", "#apply"], ["Mentors", "#mentors"]] },
@@ -185,7 +164,7 @@ const cols = [
 export function Footer() {
   return (
     <footer className="relative bg-white">
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-champagne to-transparent" />
+      <div className="h-px w-full bg-slate-900/[0.06]" />
       <div className="container-x grid gap-12 py-20 md:grid-cols-[1.3fr_2fr]">
         <div>
           <Logo />

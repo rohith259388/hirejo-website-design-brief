@@ -31,7 +31,7 @@ function Library() {
   const list = questions.filter((q) => f === "All" || q[0] === f);
   const loop = list.length > 3;
   return (
-    <div className="grain relative flex h-full flex-col overflow-hidden rounded-[24px] bg-midnight p-6 text-white">
+    <div className="mock-dark relative flex h-full flex-col overflow-hidden p-6">
       <div className="flex items-center justify-between">
         <p className="text-[17px] font-semibold tracking-[-0.025em]">Question library</p>
         <p className="lux-num text-[22px] leading-none text-champagne">10,000+</p>

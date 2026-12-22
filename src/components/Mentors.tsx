@@ -30,7 +30,7 @@ export function Mentors() {
                 onClick={() => setF(x)}
                 className={cn(
                   "shrink-0 rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors",
-                  f === x ? "bg-ink text-white" : "text-slate-600 ring-1 ring-slate-900/10 hover:ring-slate-900/25"
+                  f === x ? "bg-brand text-white" : "text-slate-600 ring-1 ring-slate-900/10 hover:ring-slate-900/25"
                 )}
               >
                 {x}
@@ -112,15 +112,12 @@ const principles = [
 
 export function Principles() {
   return (
-    <section className="relative border-y border-slate-900/[0.06] bg-pearl">
-      <div className="container-x grid gap-8 py-12 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
-        <p className="text-[22px] font-extrabold tracking-[-0.035em] text-ink">
-          Straight talk.
-          <span className="block text-gradient">No hype.</span>
-        </p>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="relative bg-white py-14">
+      <div className="container-x">
+        <p className="label-caps text-center">Straight talk · No hype</p>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.06} y={10} blur={false} className="flex gap-3">
+            <Reveal key={t} delay={i * 0.06} y={10} blur={false} className="flex gap-3 rounded-2xl bg-[#f4f6f9] p-5">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" strokeWidth={2.4} />
               <div>
                 <p className="text-[14.5px] font-semibold tracking-[-0.015em] text-ink">{t}</p>
