@@ -1,45 +1,48 @@
 import { MotionConfig } from "framer-motion";
-import { Buddy } from "./components/Buddy";
-import { CareerMemory } from "./components/CareerMemory";
-import { FAQ, FinalCTA, Footer } from "./components/Closing";
-import { Community } from "./components/Community";
-import { Company } from "./components/Company";
-import { Copilot, Transcription } from "./components/Copilot";
+import { Employers, FAQ, FinalCTA, Footer } from "./components/Closing";
+import { GapRoadmap } from "./components/GapRoadmap";
 import { Hero } from "./components/Hero";
-import { HowItHelps } from "./components/HowItHelps";
-import { InterviewPrep, MockInterview } from "./components/Interview";
-import { JobAnalysis } from "./components/JobAnalysis";
-import { Journey } from "./components/Journey";
+import { InterviewPrep } from "./components/Interview";
+import { Mentors, Principles } from "./components/Mentors";
 import { Navbar } from "./components/Navbar";
-import { Report } from "./components/Report";
-import { Resume } from "./components/Resume";
-import { StoryRail } from "./components/StoryRail";
+import { Path } from "./components/Path";
+import { PlanWizard } from "./components/PlanWizard";
+import { Pricing } from "./components/Pricing";
+import { Privacy } from "./components/Privacy";
+import { Problem, Shift } from "./components/Problem";
+import { Programs } from "./components/Programs";
+import { Scores } from "./components/Scores";
+import { SmartApply } from "./components/SmartApply";
+import { StartingLines } from "./components/StartingLines";
+import { ScrollProgress } from "./components/ScrollProgress";
 
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip bg-white">
-        <StoryRail />
+        <ScrollProgress />
         <Navbar />
         <main>
           <Hero />
-          <HowItHelps />
-          <JobAnalysis />
-          <Resume />
+          <Shift />
+          <Problem />
+          <StartingLines />
+          <Path />
+          <Scores />
+          <Privacy />
+          <GapRoadmap />
+          <Programs />
+          <Mentors />
           <InterviewPrep />
-          <MockInterview />
-          <Copilot />
-          <Transcription />
-          <Buddy />
-          <Report />
-          <CareerMemory />
-          <Company />
-          <Community />
-          <Journey />
+          <SmartApply />
+          <Principles />
+          <Pricing />
+          <Employers />
           <FAQ />
           <FinalCTA />
         </main>
         <Footer />
+        <PlanWizard />
       </div>
     </MotionConfig>
   );

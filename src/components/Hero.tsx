@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
-import { ArrowRight, CalendarDays, FileCheck2, MessageCircleQuestion, Play, TrendingUp } from "lucide-react";
+import { ArrowRight, CalendarCheck2, Compass, FileCheck2, Gauge, TrendingUp } from "lucide-react";
 import { useRef } from "react";
 import { HeroDemo, useHeroPhase } from "./HeroDemo";
 import { ease, Eyebrow, MagneticButton } from "./ui";
@@ -12,16 +12,16 @@ function Landscape() {
           <stop offset="0%" stopColor="#6EA8FA" />
           <stop offset="35%" stopColor="#A9CBFD" />
           <stop offset="58%" stopColor="#DCE7FF" />
-          <stop offset="70%" stopColor="#EEEAFE" />
+          <stop offset="70%" stopColor="#eff6ff" />
         </linearGradient>
         <radialGradient id="sun" cx="0.5" cy="0.56" r="0.42">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-          <stop offset="35%" stopColor="#F5F3FF" stopOpacity="0.85" />
-          <stop offset="100%" stopColor="#F5F3FF" stopOpacity="0" />
+          <stop offset="35%" stopColor="#f8faff" stopOpacity="0.85" />
+          <stop offset="100%" stopColor="#f8faff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="h1" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#C7D2FE" />
-          <stop offset="50%" stopColor="#DDD6FE" />
+          <stop offset="0%" stopColor="#dbeafe" />
+          <stop offset="50%" stopColor="#dbeafe" />
           <stop offset="100%" stopColor="#BFDBFE" />
         </linearGradient>
         <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1">
@@ -167,7 +167,7 @@ export function Hero() {
   const { ref: demoRef, phase } = useHeroPhase();
 
   return (
-    <section ref={ref} id="top" className="relative overflow-hidden pb-20 pt-32 sm:pt-40" data-story="Job">
+    <section ref={ref} id="top" className="relative overflow-hidden pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pt-36">
       {/* layer 1: photo background */}
       <motion.div style={{ y: bgY }} className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <img
@@ -202,7 +202,7 @@ export function Hero() {
             <linearGradient id="arc" x1="0" x2="1">
               <stop stopColor="#60A5FA" stopOpacity="0" />
               <stop offset="0.5" stopColor="#3B82F6" />
-              <stop offset="1" stopColor="#A78BFA" stopOpacity="0" />
+              <stop offset="1" stopColor="#60a5fa" stopOpacity="0" />
             </linearGradient>
           </defs>
         </svg>
@@ -211,12 +211,15 @@ export function Hero() {
       {/* layer 5: text (almost static) */}
       <motion.div style={{ y: textY, opacity: textO }} className="container-x relative z-10 text-center">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.2 }}>
-          <Eyebrow>AI career intelligence</Eyebrow>
+          <Eyebrow>
+            <span className="sm:hidden">For US tech workers &amp; switchers</span>
+            <span className="hidden sm:inline">For US tech workers · grads · laid-off · career switchers</span>
+          </Eyebrow>
         </motion.div>
-        <h1 className="mx-auto mt-7 max-w-4xl text-[42px] font-extrabold leading-[0.98] tracking-[-0.03em] text-ink sm:text-[68px] md:text-[86px]">
-          <span className="block overflow-hidden pb-1">
+        <h1 className="mx-auto mt-6 max-w-5xl text-[38px] font-extrabold leading-[0.98] tracking-[-0.03em] text-ink sm:text-[60px] lg:text-[72px] xl:text-[80px]">
+          <span className="-mb-2 block overflow-hidden pb-3">
             <motion.span className="block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1, ease, delay: 0.3 }}>
-              Prepare smarter.
+              Land the job you know.
             </motion.span>
           </span>
           <span className="block overflow-hidden pb-3">
@@ -226,7 +229,7 @@ export function Hero() {
               animate={{ y: 0 }}
               transition={{ duration: 1, ease, delay: 0.42 }}
             >
-              Get hired faster.
+              Grow into what's next.
             </motion.span>
           </span>
         </h1>
@@ -234,33 +237,33 @@ export function Hero() {
           initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.9, ease, delay: 0.6 }}
-          className="mx-auto mt-6 max-w-[580px] text-[16.5px] leading-relaxed text-slate-600 sm:text-[18px]"
+          className="mx-auto mt-5 max-w-[580px] text-[16.5px] leading-relaxed text-slate-600 sm:text-[18px]"
         >
-          HireJo understands the job, your experience and the company — then turns that context into personalized preparation for your interview.
+          AI is reshaping IT work. Bridge My Role gets you hired in the role you already know, then closes your skill gaps and pairs you with a mentor to move into an AI-era role.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease, delay: 0.75 }}
-          className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+          className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
-          <MagneticButton href="#start">
-            Start free <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          <MagneticButton href="#plan">
+            Get my free Pivot Plan <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </MagneticButton>
-          <MagneticButton variant="ghost" href="#how">
+          <MagneticButton variant="ghost" href="#programs">
             <span className="grid h-5 w-5 place-items-center rounded-full bg-blue-50 text-brand">
-              <Play className="h-2.5 w-2.5 fill-current" />
+              <Compass className="h-3 w-3" />
             </span>
-            See how it works
+            Browse Bridge Programs
           </MagneticButton>
         </motion.div>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 1 }} className="mt-4 text-[12.5px] text-slate-500">
-          Free to start · No credit card required
+          Free plan forever · No card required · You approve every application we send
         </motion.p>
       </motion.div>
 
       {/* product stage */}
-      <motion.div id="product" style={{ y: productY }} className="relative mx-auto mt-16 max-w-[1240px] px-3 sm:mt-20 sm:px-6">
+      <motion.div id="product" style={{ y: productY }} className="relative mx-auto mt-12 max-w-[1240px] px-3 sm:mt-14 sm:px-6">
       <motion.div
         initial={{ opacity: 0, y: 60, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -286,13 +289,13 @@ export function Hero() {
               {/* status pill */}
               <div className="mb-5 flex justify-center">
                 <div className="flex items-center gap-2 rounded-full border border-white/70 bg-white/70 px-3 py-1.5 text-[11.5px] font-medium text-slate-600 shadow-sm backdrop-blur-md">
-                  <span className="grid h-4 w-4 place-items-center rounded-full bg-gradient-to-br from-brand-2 to-violet">
+                  <span className="grid h-4 w-4 place-items-center rounded-full bg-gradient-to-br from-brand-2 to-brand">
                     <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   </span>
-                  <motion.span key={phase >= 6 ? "r" : phase >= 1 ? "a" : "i"} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}>
-                    {phase >= 6 ? "Interview plan generated" : phase >= 1 ? "HireJo is reading the role" : "New opportunity added"}
+                  <motion.span key={phase >= 7 ? "r" : phase >= 4 ? "p" : phase >= 1 ? "a" : "i"} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}>
+                    {phase >= 7 ? "Pivot Plan generated" : phase >= 4 ? "Building your 3-stage plan" : phase >= 1 ? "Bridge My Role is reading your resume" : "Resume uploaded"}
                   </motion.span>
-                  <kbd className="hidden rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 sm:inline">⌘ J</kbd>
+                  <span className="hidden text-[10.5px] text-slate-400 sm:inline">· sample plan</span>
                 </div>
               </div>
               <motion.div ref={demoRef} style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} className="mx-auto max-w-[960px]">
@@ -302,49 +305,60 @@ export function Hero() {
           </div>
 
           {/* layer 4: floating UI cards */}
-          <FloatCard className="-left-2 top-[22%] w-[230px] xl:-left-10" delay={1.6} y={cardA}>
-            <div className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand">
-              <MessageCircleQuestion className="h-3.5 w-3.5" /> Likely question
-            </div>
-            <p className="mt-2 text-[12.5px] font-medium leading-snug text-ink">"Walk me through a frontend system you designed at scale."</p>
-            <div className="mt-2.5 flex gap-1">
-              <span className="chip !py-0.5 !text-[10px]">System design</span>
-              <span className="chip !py-0.5 !text-[10px]">78% likely</span>
-            </div>
-          </FloatCard>
-          <FloatCard className="-right-2 top-[14%] w-[210px] xl:-right-8" delay={2} y={cardB}>
-            <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-brand">
-                <CalendarDays className="h-4 w-4" />
-              </span>
-              <div>
-                <p className="text-[12px] font-semibold text-ink">Interview in 2 days</p>
-                <p className="text-[11px] text-muted">Technical · Round 2</p>
-              </div>
-            </div>
-          </FloatCard>
-          <FloatCard className="-right-4 bottom-[16%] w-[220px] xl:-right-12" delay={2.4} y={cardC}>
+          <FloatCard className="-left-2 top-[20%] w-[220px] xl:-left-10" delay={1.6} y={cardA}>
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-[11px] font-semibold text-ink">
-                <FileCheck2 className="h-3.5 w-3.5 text-ok" /> Resume tailored
+                <FileCheck2 className="h-3.5 w-3.5 text-brand" /> Resume Score
               </span>
               <span className="flex items-center gap-0.5 text-[11px] font-semibold text-ok">
                 <TrendingUp className="h-3 w-3" />
-                +12
+                +18
               </span>
             </div>
-            <div className="mt-2.5 flex h-10 items-end gap-1">
+            <p className="mt-1.5 font-display text-[26px] font-semibold tracking-[-0.04em] text-ink">
+              72 <span className="text-[14px] text-slate-400">→</span> <span className="text-brand">90</span>
+            </p>
+            <div className="mt-1.5 flex h-8 items-end gap-1">
               {[30, 45, 38, 60, 52, 74, 68, 88, 94].map((h, i) => (
                 <motion.span
                   key={i}
                   className="flex-1 rounded-sm bg-gradient-to-t from-brand to-brand-3"
                   initial={{ height: 0 }}
                   animate={{ height: `${h}%` }}
-                  transition={{ duration: 0.8, ease, delay: 2.6 + i * 0.06 }}
+                  transition={{ duration: 0.8, ease, delay: 1.8 + i * 0.06 }}
                 />
               ))}
             </div>
-            <p className="mt-1.5 text-[10.5px] text-muted">Keyword match improving</p>
+            <p className="mt-1.5 text-[10.5px] text-muted">3 fixes for Cloud Support roles</p>
+          </FloatCard>
+          <FloatCard className="-right-2 top-[14%] w-[230px] xl:-right-8" delay={2} y={cardB}>
+            <div className="flex items-center gap-2.5">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-50 text-brand">
+                <CalendarCheck2 className="h-4 w-4" />
+              </span>
+              <div>
+                <p className="text-[12px] font-semibold text-ink">Mentor mock booked</p>
+                <p className="text-[11px] text-muted">Tue 7:00 PM ET · System design</p>
+              </div>
+            </div>
+          </FloatCard>
+          <FloatCard className="-right-4 bottom-[14%] w-[220px] xl:-right-12" delay={2.4} y={cardC}>
+            <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-brand">
+              <Gauge className="h-3.5 w-3.5" /> Readiness Score
+            </p>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="font-display text-[26px] font-semibold tracking-[-0.04em] text-ink">84</span>
+              <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[10.5px] font-semibold text-blue-600">Ready to apply</span>
+            </div>
+            <div className="relative mt-2 h-1.5 rounded-full bg-[linear-gradient(90deg,#e2e8f0_0%,#e2e8f0_59%,#bfdbfe_59%,#bfdbfe_79%,#3b82f6_79%)]">
+              <motion.span
+                className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-ink shadow"
+                initial={{ left: "58%" }}
+                animate={{ left: "84%" }}
+                transition={{ duration: 1.6, ease, delay: 2.8 }}
+              />
+            </div>
+            <p className="mt-2 text-[10.5px] text-muted">First mock 58 → 84 after 3 weeks</p>
           </FloatCard>
         </div>
       </motion.div>

@@ -127,7 +127,7 @@ export function Bar({
   go,
   delay = 0,
   className,
-  color = "from-brand to-brand-3",
+  color = "from-[#1e40af] to-brand-3",
 }: {
   value: number;
   go: boolean;
@@ -136,7 +136,7 @@ export function Bar({
   color?: string;
 }) {
   return (
-    <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-slate-100", className)}>
+    <div className={cn("h-1 w-full overflow-hidden rounded-full bg-slate-900/[0.06]", className)}>
       <motion.div
         className={cn("h-full origin-left rounded-full bg-gradient-to-r", color)}
         style={{ width: `${value}%` }}
@@ -157,6 +157,8 @@ export function Ring({
   delay = 0,
   children,
   id = "ring",
+  colors = ["#2563EB", "#60A5FA", "#60a5fa"],
+  track = "#EFF6FF",
 }: {
   value: number;
   go: boolean;
@@ -165,6 +167,8 @@ export function Ring({
   delay?: number;
   children?: ReactNode;
   id?: string;
+  colors?: [string, string, string];
+  track?: string;
 }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -173,12 +177,12 @@ export function Ring({
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id={`g-${id}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="60%" stopColor="#60A5FA" />
-            <stop offset="100%" stopColor="#A78BFA" />
+            <stop offset="0%" stopColor={colors[0]} />
+            <stop offset="60%" stopColor={colors[1]} />
+            <stop offset="100%" stopColor={colors[2]} />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#EFF6FF" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={track} strokeWidth={stroke} fill="none" />
         <motion.circle
           cx={size / 2}
           cy={size / 2}
@@ -202,7 +206,7 @@ export function Ring({
 export function AppWindow({
   children,
   className,
-  title = "hirejo.app",
+  title = "bridgemyrole.com",
   right,
 }: {
   children: ReactNode;
@@ -219,9 +223,9 @@ export function AppWindow({
     >
       <div className="flex items-center gap-3 border-b border-slate-100 bg-gradient-to-b from-white to-slate-50/60 px-4 py-2.5">
         <div className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FCA5A5]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#FCD34D]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#86EFAC]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#cbd5e1]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#cbd5e1]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#cbd5e1]" />
         </div>
         <div className="mx-auto flex items-center gap-1.5 rounded-md bg-slate-100/80 px-3 py-0.5 text-[10.5px] font-medium text-slate-500">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-3" />
@@ -235,11 +239,12 @@ export function AppWindow({
 }
 
 /* ---------- Eyebrow ---------- */
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+export function Eyebrow({ children, className, dark }: { children: ReactNode; className?: string; dark?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand shadow-sm backdrop-blur",
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] shadow-sm backdrop-blur",
+        dark ? "border-white/10 bg-white/5 text-brand-3" : "border-blue-100 bg-white/80 text-brand",
         className
       )}
     >
@@ -254,39 +259,51 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
 
 /* ---------- Section header ---------- */
 export function SectionHeader({
-  eyebrow,
   title,
   accent,
   sub,
   align = "center",
   className,
+  dark,
 }: {
-  eyebrow?: string;
   title: string;
   accent?: string;
   sub?: ReactNode;
   align?: "center" | "left";
   className?: string;
+  dark?: boolean;
 }) {
   return (
-    <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-xl", className)}>
-      {eyebrow && (
-        <Reveal y={12}>
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </Reveal>
-      )}
-      <h2 className="mt-5 text-[34px] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl md:text-[56px]">
+    <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
+      <h2
+        className={cn(
+          "text-[32px] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[40px] lg:text-[46px]",
+          dark ? "text-white" : "text-ink"
+        )}
+      >
         <SplitText text={title} />
         {accent && (
           <>
             {" "}
-            <SplitText text={accent} delay={0.15} className="font-extrabold tracking-[-0.03em] text-gradient" />
+            <motion.span
+              initial={{ opacity: 0, y: 14, filter: "blur(10px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.6 }}
+              transition={{ duration: 1, ease, delay: 0.25 }}
+              className={cn(
+                "inline-block pb-[0.06em] font-extrabold tracking-[-0.035em] sm:block sm:w-fit",
+                align === "center" && "sm:mx-auto",
+                dark ? "text-gradient-light" : "text-gradient"
+              )}
+            >
+              {accent}
+            </motion.span>
           </>
         )}
       </h2>
       {sub && (
-        <Reveal delay={0.2} y={16}>
-          <p className={cn("mt-5 text-[17px] leading-relaxed text-muted", align === "center" && "mx-auto max-w-xl")}>{sub}</p>
+        <Reveal delay={0.2} y={14} blur={false}>
+          <p className={cn("mt-4 max-w-xl text-[16.5px] leading-relaxed", dark ? "text-slate-400" : "text-slate-500", align === "center" && "mx-auto")}>{sub}</p>
         </Reveal>
       )}
     </div>
@@ -303,7 +320,7 @@ export function MagneticButton({
 }: {
   children: ReactNode;
   className?: string;
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "ghost" | "gold" | "ghost-dark" | "ink";
   href?: string;
   strength?: number;
 }) {
@@ -329,11 +346,17 @@ export function MagneticButton({
         "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-[14px] font-semibold tracking-[-0.01em] transition-shadow duration-300",
         variant === "primary"
           ? "bg-gradient-to-b from-brand-2 to-brand text-white shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_10px_30px_-10px_rgba(37,99,235,0.8)] hover:shadow-[0_1px_0_rgba(255,255,255,0.35)_inset,0_16px_40px_-10px_rgba(37,99,235,0.9)]"
-          : "border border-line bg-white/80 text-ink shadow-sm backdrop-blur hover:border-blue-200 hover:bg-white",
+          : variant === "gold"
+            ? "bg-[linear-gradient(180deg,#60a5fa_0%,#2563eb_100%)] text-[#ffffff] shadow-[0_1px_0_rgba(255,255,255,0.55)_inset,0_14px_34px_-14px_rgba(37, 99, 235,0.65)] hover:shadow-[0_1px_0_rgba(255,255,255,0.55)_inset,0_18px_44px_-14px_rgba(37, 99, 235,0.8)]"
+            : variant === "ink"
+              ? "bg-[linear-gradient(180deg,#1c2436_0%,#0b1020_100%)] text-white shadow-[0_1px_0_rgba(255,255,255,0.14)_inset,0_14px_34px_-14px_rgba(11,16,32,0.7)] hover:shadow-[0_1px_0_rgba(255,255,255,0.14)_inset,0_18px_44px_-14px_rgba(11,16,32,0.8)]"
+              : variant === "ghost-dark"
+                ? "border border-white/15 bg-white/[0.04] text-white backdrop-blur hover:border-champagne/50 hover:bg-white/[0.07]"
+              : "border border-line bg-white/80 text-ink shadow-sm backdrop-blur hover:border-blue-200 hover:bg-white",
         className
       )}
     >
-      {variant === "primary" && (
+      {(variant === "primary" || variant === "gold" || variant === "ink") && (
         <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
       )}
       <span className="relative flex items-center gap-2">{children}</span>
@@ -342,19 +365,22 @@ export function MagneticButton({
 }
 
 /* ---------- Logo ---------- */
+// Black B-ribbon mark, cropped to the symbol (transparent background).
+export const LOGO_SRC =
+  "https://res.cloudinary.com/bqvwhvsg/image/upload/c_crop,x_372,y_392,w_524,h_484/c_pad,w_524,h_524,b_transparent/c_scale,w_160/f_png/v1797936298/Bold_Black_Abstract_B-Ribbon_Symbol.png";
 export function Logo({ className, mark = 40 }: { className?: string; mark?: number }) {
   return (
-    <a href="#top" className={cn("flex items-center gap-2", className)} aria-label="HireJo home">
+    <a href="#top" className={cn("flex items-center gap-2", className)} aria-label="Bridge My Role home">
       <img
-        src="https://res.cloudinary.com/ddr8ylakx/image/upload/v1791522738/Minimalist_Blue_Humanist_H_Logo_kghyez.png"
+        src={LOGO_SRC}
         width={mark}
         height={mark}
         alt=""
         aria-hidden
-        className="rounded-[9px]"
+        className="shrink-0 object-contain"
       />
-      <span className="font-display text-[18px] font-semibold tracking-[-0.04em] text-ink">
-        Hire<span className="text-brand">Jo</span>
+      <span className="whitespace-nowrap font-display text-[17px] sm:text-[18px] font-semibold tracking-[-0.04em] text-ink">
+        Bridge <span className="text-brand">My Role</span>
       </span>
     </a>
   );
@@ -431,9 +457,9 @@ export function Waveform({ bars = 40, active = true, className, color = "bg-bran
 export function Stage({ children, className, tone = "blue" }: { children: ReactNode; className?: string; tone?: "blue" | "lilac" | "sky" }) {
   const bg =
     tone === "blue"
-      ? "from-[#DBEAFE] via-[#EFF6FF] to-[#E0E7FF]"
+      ? "from-[#DBEAFE] via-[#EFF6FF] to-[#dbeafe]"
       : tone === "lilac"
-        ? "from-[#E0E7FF] via-[#EEF2FF] to-[#F5F3FF]"
+        ? "from-[#dbeafe] via-[#eff6ff] to-[#f8faff]"
         : "from-[#E0F2FE] via-[#EFF6FF] to-[#DBEAFE]";
   return (
     <div className={cn("relative overflow-hidden rounded-[28px] border border-white bg-gradient-to-br shadow-[var(--shadow-card)]", bg, className)}>
@@ -444,3 +470,9 @@ export function Stage({ children, className, tone = "blue" }: { children: ReactN
     </div>
   );
 }
+
+export const LinkedinIcon = (p: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...p}>
+    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76v5.69h-4v-5.04c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.66v5.13h-4v-11Z" />
+  </svg>
+);

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* ============ HireJo design tokens ============ */
+/* ============ Bridge My Role design tokens ============ */
 @theme {
   --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -16,9 +16,19 @@
   --color-brand: #2563eb;
   --color-brand-2: #3b82f6;
   --color-brand-3: #60a5fa;
-  --color-lilac: #a78bfa;
-  --color-violet: #8b5cf6;
-  --color-ok: #22c55e;
+  --color-lilac: #60a5fa;
+  --color-violet: #1d4ed8;
+  --color-ok: #2563eb;
+  --color-night: #0a0f1e;
+  --color-night-2: #121a33;
+  --color-gold: #3b82f6;
+  /* luxury palette (sections below the hero) */
+  --color-champagne: #60a5fa;
+  --color-champagne-deep: #1d4ed8;
+  --color-champagne-soft: #eff6ff;
+  --color-pearl: #f7f8fb;
+  --color-midnight: #060912;
+  --color-midnight-2: #0c1120;
 
   --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -8px rgba(37, 99, 235, 0.12);
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 20px 50px -20px rgba(37, 99, 235, 0.25);
@@ -45,6 +55,10 @@
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
+}
+@keyframes marquee-y {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
 }
 @keyframes pulse-soft {
   0%, 100% { opacity: 1; transform: scale(1); }
@@ -75,11 +89,84 @@
   .container-x {
     @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
-  .text-gradient {
-    background: linear-gradient(100deg, #2563eb 0%, #3b82f6 40%, #8b5cf6 100%);
+  .section-y {
+    @apply py-16 lg:py-20;
+  }
+
+  /* ---------- luxury system ---------- */
+  .text-lux {
+    background: linear-gradient(100deg, #1e3a8a 0%, #2563eb 48%, #60a5fa 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  .text-lux-dark {
+    background: linear-gradient(100deg, #dbeafe 0%, #3b82f6 45%, #bfdbfe 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-midnight {
+    background-color: var(--color-midnight);
+    background-image:
+      radial-gradient(70% 55% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 62%),
+      radial-gradient(45% 45% at 100% 105%, rgba(59, 130, 246, 0.09), transparent 60%);
+  }
+  .bg-pearl {
+    background: linear-gradient(180deg, #f9fafc 0%, #f3f5f9 100%);
+  }
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .lux-card {
+    @apply rounded-[24px] border border-slate-900/[0.07] bg-white;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 30px 60px -42px rgba(15, 23, 42, 0.28);
+  }
+  .lux-card-dark {
+    @apply rounded-[24px] border border-white/[0.08];
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 40px 80px -50px rgba(0, 0, 0, 0.8);
+  }
+  .lux-inset-dark {
+    @apply rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07];
+  }
+  .lux-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white px-3 py-1 text-[12px] text-slate-600;
+  }
+  .lux-num {
+    @apply font-sans not-italic font-semibold tracking-[-0.03em] tabular-nums;
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, #2563eb 0%, #3b82f6 40%, #1d4ed8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-light {
+    background: linear-gradient(100deg, #93c5fd 0%, #93c5fd 50%, #bfdbfe 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .panel-dark {
+    @apply rounded-2xl border border-white/10 bg-night-2;
   }
   .text-shimmer {
     background: linear-gradient(90deg, #94a3b8 0%, #94a3b8 35%, #2563eb 50%, #94a3b8 65%, #94a3b8 100%);
