@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Counter, ease, Reveal, SectionHeader, useOnce } from "./ui";
 
@@ -43,8 +44,31 @@ const order = [
   ["Then apply", "To roles you can win"],
 ];
 
+function useJourney(go: boolean) {
+  const reduce = useReducedMotion();
+  const [step, setStep] = useState(-1);
+  useEffect(() => {
+    if (!go) return;
+    if (reduce) {
+      setStep(3);
+      return;
+    }
+    let t: ReturnType<typeof setTimeout>;
+    const run = (s: number) => {
+      setStep(s);
+      // linger on the last step, short reset, steady pace between steps
+      t = setTimeout(() => run(s >= 3 ? -1 : s + 1), s === 3 ? 2800 : s === -1 ? 700 : 1100);
+    };
+    t = setTimeout(() => run(0), 600);
+    return () => clearTimeout(t);
+  }, [go, reduce]);
+  return step;
+}
+
 export function Problem() {
   const [ref, go] = useOnce<HTMLDivElement>(0.5);
+  const step = useJourney(go);
+  const progress = step < 0 ? 0 : step / 3;
   return (
     <section className="relative bg-white pb-16 pt-12 lg:pb-20 lg:pt-14">
       <div className="container-x">
@@ -60,23 +84,62 @@ export function Problem() {
           <motion.div
             className="absolute left-[12.5%] right-[12.5%] top-[9px] hidden h-px origin-left bg-brand sm:block"
             initial={{ scaleX: 0 }}
-            animate={{ scaleX: go ? 1 : 0 }}
-            transition={{ duration: 1.8, ease, delay: 0.2 }}
+            animate={{ scaleX: progress }}
+            transition={{ duration: step < 0 ? 0.5 : 0.9, ease }}
+          />
+          {/* travelling glow at the tip of the line */}
+          <motion.span
+            className="pointer-events-none absolute top-[9px] hidden h-2 w-10 -translate-x-full -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,130,246,0.9),transparent)] blur-[2px] sm:block"
+            initial={{ left: "12.5%", opacity: 0 }}
+            animate={{ left: `${12.5 + 75 * progress}%`, opacity: step > 0 && step < 3 ? 1 : 0 }}
+            transition={{ duration: step < 0 ? 0.5 : 0.9, ease }}
           />
           <ol className="relative grid grid-cols-2 gap-y-10 sm:grid-cols-4">
-            {order.map(([t, d], i) => (
-              <motion.li
-                key={t}
-                initial={{ opacity: 0, y: 10 }}
-                animate={go ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, ease, delay: 0.3 + i * 0.35 }}
-                className="flex flex-col items-center px-2 text-center"
-              >
-                <span className={i === 3 ? "h-[19px] w-[19px] rounded-full bg-brand ring-[6px] ring-blue-100" : "h-[19px] w-[19px] rounded-full border-[1.5px] border-brand bg-white"} />
-                <span className={i === 3 ? "mt-5 text-[16px] font-semibold tracking-[-0.02em] text-brand" : "mt-5 text-[16px] font-semibold tracking-[-0.02em] text-ink"}>{t}</span>
-                <span className="mt-1 text-[13px] text-slate-500">{d}</span>
-              </motion.li>
-            ))}
+            {order.map(([t, d], i) => {
+              const done = i <= step;
+              const current = i === step;
+              const last = i === 3;
+              return (
+                <motion.li
+                  key={t}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={go ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.6, ease, delay: 0.15 + i * 0.12 }}
+                  className="flex flex-col items-center px-2 text-center"
+                >
+                  <span className="relative grid h-[19px] w-[19px] place-items-center">
+                    {/* halo on the final step */}
+                    <motion.span
+                      className="absolute -inset-[6px] rounded-full bg-blue-100"
+                      initial={false}
+                      animate={{ scale: last && done ? 1 : 0.4, opacity: last && done ? 1 : 0 }}
+                      transition={{ duration: 0.5, ease }}
+                    />
+                    <motion.span
+                      className="relative h-[19px] w-[19px] rounded-full border-[1.5px] border-brand"
+                      initial={false}
+                      animate={{ backgroundColor: done ? "#2563eb" : "#ffffff", scale: current ? [1, 1.35, 1] : 1 }}
+                      transition={{ duration: 0.5, ease }}
+                    />
+                    {/* ripple when a step is reached */}
+                    <AnimatePresence>
+                      {current && (
+                        <motion.span
+                          key={`r-${step}`}
+                          className="absolute inset-0 rounded-full border-2 border-brand"
+                          initial={{ scale: 1, opacity: 0.7 }}
+                          animate={{ scale: 2.6, opacity: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 1, ease: "easeOut" }}
+                        />
+                      )}
+                    </AnimatePresence>
+                  </span>
+                  <span className={`mt-5 text-[16px] font-semibold tracking-[-0.02em] transition-colors duration-500 ${current ? "text-brand" : "text-ink"}`}>{t}</span>
+                  <span className="mt-1 text-[13px] text-slate-500">{d}</span>
+                </motion.li>
+              );
+            })}
           </ol>
         </div>
       </div>
